@@ -235,11 +235,11 @@ mkdir -p /mnt/usb/tailscale-bin
 cd /mnt/usb/tailscale-bin
 # Check arch: mips_* = big-endian, mipsel_* = little-endian
 grep DISTRIB_ARCH /etc/openwrt_release
-wget https://pkgs.tailscale.com/stable/tailscale_1.102.3_mips.tgz
-tar xzf tailscale_1.102.3_mips.tgz
-mv tailscale_1.102.3_mips/tailscale .
-mv tailscale_1.102.3_mips/tailscaled .
-rm -rf tailscale_1.102.3_mips tailscale_1.102.3_mips.tgz
+wget https://pkgs.tailscale.com/stable/tailscale_1.106.4_mips.tgz
+tar xzf tailscale_1.106.4_mips.tgz
+mv tailscale_1.106.4_mips/tailscale .
+mv tailscale_1.106.4_mips/tailscaled .
+rm -rf tailscale_1.106.4_mips tailscale_1.106.4_mips.tgz
 chmod +x tailscale tailscaled
 
 # little-endian
@@ -248,7 +248,7 @@ sudo dnf install golang
 git clone https://github.com/tailscale/tailscale.git
 cd tailscale
 git fetch --tags
-git checkout v1.102.3
+git checkout v1.106.4
 GOTOOLCHAIN=auto GOOS=linux GOARCH=mipsle GOMIPS=softfloat go build -ldflags="-s -w" -o tailscale ./cmd/tailscale
 GOTOOLCHAIN=auto GOOS=linux GOARCH=mipsle GOMIPS=softfloat go build -ldflags="-s -w" -o tailscaled ./cmd/tailscaled
 scp -i ~/.ssh/id_ed25519_helios_np tailscale tailscaled root@192.168.1.1:/mnt/usb/tailscale-bin/
