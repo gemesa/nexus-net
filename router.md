@@ -251,7 +251,9 @@ git fetch --tags
 git checkout v1.106.4
 GOTOOLCHAIN=auto GOOS=linux GOARCH=mipsle GOMIPS=softfloat go build -ldflags="-s -w" -o tailscale ./cmd/tailscale
 GOTOOLCHAIN=auto GOOS=linux GOARCH=mipsle GOMIPS=softfloat go build -ldflags="-s -w" -o tailscaled ./cmd/tailscaled
+ssh -i ~/.ssh/id_ed25519_helios_np root@192.168.1.1 /etc/init.d/tailscale stop
 scp -i ~/.ssh/id_ed25519_helios_np tailscale tailscaled root@192.168.1.1:/mnt/usb/tailscale-bin/
+ssh -i ~/.ssh/id_ed25519_helios_np root@192.168.1.1 /etc/init.d/tailscale start
 
 # Symlink into /usr/sbin
 ln -s /mnt/usb/tailscale-bin/tailscale /usr/sbin/tailscale
